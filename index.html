@@ -4,66 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ENGINEERING MEASUREMENT TOOLKIT</title>
-    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet">
+    
+    <!-- Meta tag perlindungan daripada framing / clickjacking asas -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="robots" content="noarchive">
 
-    <!-- ======================================================== -->
-    <!-- KOD KHAS UNTUK THUMBNAIL (OPEN GRAPH META TAGS)        -->
-    <!-- ======================================================== -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Open Graph Metadata -->
     <meta property="og:title" content="ENGINEERING MEASUREMENT TOOLKIT" />
     <meta property="og:description" content="Choose your measurement tool." />
     <meta property="og:url" content="https://msaifuljmsk.github.io/MEASUREMENT-Tools/" />
     <meta property="og:type" content="website" />
-    <!-- Baris di bawah ini telah ditukar untuk memanggil fail toos.png anda -->
     <meta property="og:image" content="https://msaifuljmsk.github.io/MEASUREMENT-Tools/tools(1).png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
-    <!-- ======================================================== -->
 
     <style>
+        /* ========================================================= */
+        /* CIRI KESELAMATAN CSS: SEKAT SELEKSI TEKS & DRAG IMEJ     */
+        /* ========================================================= */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', sans-serif;
+            
+            /* Menghalang teks disorot (highlight) untuk disalin */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            
+            /* Menghalang popup callout pada telefon pintar */
+            -webkit-touch-callout: none;
+        }
+
+        /* Menghalang imej daripada ditarik keluar (drag and drop) */
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            pointer-events: none; /* Menghalang interaksi terus pada imej */
         }
 
         body {
             background-color: #f1f4f8; 
             color: #333;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
         }
 
         .container {
             width: 100%;
             max-width: 1000px;
-            padding: 40px;
+            padding: 40px 20px;
             text-align: center;
         }
 
         .header {
-            margin-bottom: 60px;
+            margin-bottom: 50px;
+        }
+
+        .badge-secure {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
         .main-title {
             color: #2c3e50;
-            font-size: 3rem;
+            font-size: 2.6rem;
             margin-bottom: 10px;
-            text-transform: capitalize;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         .main-subtitle {
             color: #7f8c8d;
-            font-size: 1.2rem;
-            margin-bottom: 40px;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
         }
 
         .card-group {
             display: flex;
-            gap: 40px;
+            gap: 35px;
             justify-content: center;
             flex-wrap: wrap;
         }
@@ -73,28 +112,38 @@
             border-radius: 16px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.06);
             width: 320px;
-            height: 450px; 
+            min-height: 440px; 
             padding: 30px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-decoration: none;
             color: inherit;
-            transition: all 0.3s ease;
-            border-bottom: 4px solid transparent;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border-bottom: 5px solid transparent;
+            cursor: pointer;
+            position: relative;
         }
 
         .tool-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.12);
         }
 
         .tool-card--vernier {
             border-bottom-color: #3498db;
         }
 
+        .tool-card--vernier:hover {
+            border-color: #2980b9;
+        }
+
         .tool-card--micrometer {
             border-bottom-color: #9b59b6;
+        }
+
+        .tool-card--micrometer:hover {
+            border-color: #8e44ad;
         }
 
         .card-icon {
@@ -104,7 +153,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 10px;
         }
 
         .card-icon img {
@@ -115,47 +166,204 @@
 
         .card-title {
             color: #2c3e50;
-            font-size: 1.6rem;
-            margin-bottom: 15px;
-            line-height: 1.2;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            font-weight: 600;
         }
 
         .card-text {
             color: #7f8c8d;
-            font-size: 1rem;
-            line-height: 1.5;
+            font-size: 0.95rem;
+            line-height: 1.6;
             text-align: center;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Notis pop-up amaran jika cuba curi kod/klik kanan */
+        .toast-warning {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 9999;
+        }
+
+        .toast-warning.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-warning svg {
+            width: 20px;
+            height: 20px;
+            fill: #f59e0b;
         }
     </style>
 </head>
-<body>
+
+<!-- Sekatan interaksi langsung dipasang pada body -->
+<body oncontextmenu="return false;" ondragstart="return false;" onselectstart="return false;">
 
     <div class="container">
         <div class="header">
+            <div class="badge-secure">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
+                Protected Application
+            </div>
             <h1 class="main-title">ENGINEERING MEASUREMENT TOOLKIT</h1>
-            <p class="main-subtitle">Choose your measurement tool.</p>
+            <p class="main-subtitle">Choose your measurement tool to begin analysis.</p>
         </div>
 
         <div class="card-group">
             <!-- Card 1: Vernier Caliper -->
             <a href="VernierCaliper-calculator.html" class="tool-card tool-card--vernier">
                 <div class="card-icon">
-                    <img src="verniercaliper.png" alt="Vernier Caliper">
+                    <img src="verniercaliper.png" 
+                         alt="Vernier Caliper" 
+                         draggable="false"
+                         onerror="this.src='https://placehold.co/160x160/f1f5f9/3498db?text=Vernier+Caliper'">
                 </div>
-                <h3 class="card-title">Vernier Caliper</h3>
-                <p class="card-text">A measuring tool used for measuring linear dimensions:measures thickness,diameter and depth of an object.</p>
+                <h2 class="card-title">Vernier Caliper</h2>
+                <p class="card-text">A precision tool used for measuring linear dimensions: measures thickness, diameter, and depth of an object.</p>
             </a>
 
             <!-- Card 2: Micrometer Screw Gauge -->
             <a href="MicrometerScrewGauge-calculator.html" class="tool-card tool-card--micrometer">
                 <div class="card-icon">
-                    <img src="micrometer.png" alt="Micrometer Screw Gauge">
+                    <img src="micrometer.png" 
+                         alt="Micrometer Screw Gauge" 
+                         draggable="false"
+                         onerror="this.src='https://placehold.co/160x160/f1f5f9/9b59b6?text=Micrometer+Gauge'">
                 </div>
-                <h3 class="card-title">Micrometer Screw Gauge</h3>
-                <p class="card-text">A measuring instrument that used to measure small lengths with greater accuracy.</p>
+                <h2 class="card-title">Micrometer Screw Gauge</h2>
+                <p class="card-text">A high-precision instrument used to measure tiny dimensions and lengths with superior micro-accuracy.</p>
             </a>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Engineering Measurement Toolkit by MOHDSAIFULPAHRUDIN. All rights reserved. Proprietary and confidential.
         </div>
     </div>
 
+    <!-- UI Toast untuk amaran keselamatan -->
+    <div id="securityToast" class="toast-warning" role="alert" aria-live="assertive">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        <span>Content & code are protected by copyright. Action disabled.</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. FRAME-BUSTING: Menghalang orang lain daripada "embed" web anda dalam iframe
+        // =========================================================================
+        try {
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+        } catch (e) {
+            console.warn("Iframe clickjacking detection triggered.");
+        }
+
+        // =========================================================================
+        // 2. SISTEM NOTIFIKASI KESELAMATAN (Ganti alert bawaan browser)
+        // =========================================================================
+        let toastTimeout;
+        function notifySecurityBreach(customMessage) {
+            const toast = document.getElementById('securityToast');
+            if (customMessage) {
+                toast.querySelector('span').textContent = customMessage;
+            }
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // =========================================================================
+        // 3. SEKAT KLIK KANAN (Context Menu)
+        // =========================================================================
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            notifySecurityBreach("Right-click is disabled to protect intellectual property.");
+            return false;
+        });
+
+        // =========================================================================
+        // 4. SEKAT SHORTCUT PAPAN KEKUNCI UNTUK DEVTOOLS, INSPECT, VIEW-SOURCE, & SAVE
+        // =========================================================================
+        document.addEventListener('keydown', function(e) {
+            // F12 (DevTools)
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                notifySecurityBreach("Developer tools access is restricted.");
+                return false;
+            }
+
+            // Ctrl+Shift+I (Inspect), Ctrl+Shift+J (Console), Ctrl+Shift+C (Element selector)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) {
+                e.preventDefault();
+                notifySecurityBreach("Inspect Element is disabled.");
+                return false;
+            }
+
+            // Ctrl+U (View Page Source)
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
+                e.preventDefault();
+                notifySecurityBreach("Viewing source code is disabled.");
+                return false;
+            }
+
+            // Ctrl+S (Simpan laman web)
+            if (e.ctrlKey && (e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+                notifySecurityBreach("Saving this page is disabled.");
+                return false;
+            }
+
+            // Ctrl+C (Menyalin jika ada teks yang cuba disalin)
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'C')) {
+                e.preventDefault();
+                notifySecurityBreach("Copying content is disabled.");
+                return false;
+            }
+        });
+
+        // =========================================================================
+        // 5. AMARAN KONSOL JIKA SESEORANG BERJAYA MEMBUKA DEVTOOLS
+        // =========================================================================
+        console.clear();
+        console.log(
+            "%cSTOP! HAK CIPTA TERPELIHARA.",
+            "color: #ef4444; font-size: 26px; font-weight: bold; -webkit-text-stroke: 1px black;"
+        );
+        console.log(
+            "%cSebarang penyalinan, pengubahsuaian, atau pengedaran kod ini tanpa kebenaran adalah dilarang sama sekali di bawah undang-undang harta intelek.",
+            "color: #334155; font-size: 14px; font-weight: 500;"
+        );
+    </script>
 </body>
 </html>
